@@ -1,0 +1,40 @@
+{
+  "name": "professional-blog-api",
+  "version": "1.0.0",
+  "description": "A professional blog API with Express.js, featuring a RESTful API for blog posts management and a responsive web interface",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "api": "node api.js",
+    "api:legacy": "node index.js",
+    "dev:api": "node api.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "blog",
+    "api",
+    "express",
+    "nodejs",
+    "rest",
+    "ejs",
+    "web",
+    "fullstack"
+  ],
+  "author": "Santiago Rivera <santiago.rivera@example.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Santiago-Rivera/Blog-Api-Proyect.git"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "dependencies": {
+    "axios": "^1.4.0",
+    "body-parser": "^1.20.2",
+    "ejs": "^3.1.9",
+    "express": "^4.18.2"
+  }
+}

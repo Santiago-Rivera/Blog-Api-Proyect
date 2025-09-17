@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= heading %> - Professional Blog</title>
+  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📝</text></svg>">
+</head>
+
+<body>
+  <div class="container">
+    <!-- Header Section -->
+    <div class="header">
+      <h1><%= heading %></h1>
+      <p class="subtitle">
+        <% if (locals.post) { %>
+          Modifica los campos que desees actualizar
+        <% } else { %>
+          Completa todos los campos para crear un nuevo artículo
+        <% } %>
+      </p>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <% if (locals.error) { %>
+        <div class="error-message">
+          <strong>Error:</strong> <%= error %>
+        </div>
+      <% } %>
+
+      <% if (locals.post) { %>
+        <!-- Edit Form -->
+        <form id="editForm" method="post" action="/api/posts/<%=post.id%>">
+          <div class="form-group">
+            <label for="title" class="form-label">📝 Título del Post</label>
+            <input type="text" id="title" name="title" value="<%=post.title %>" required>
+          </div>
+
+          <div class="form-group">
+            <label for="content" class="form-label">📄 Contenido</label>
+            <textarea id="content" name="content" rows="12" required><%=post.content %></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="author" class="form-label">👤 Autor</label>
+            <input type="text" id="author" name="author" value="<%=post.author %>" required>
+          </div>
+
+          <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+            <button type="submit" class="btn btn-primary btn-full">
+              💾 <%= submit %>
+            </button>
+          </div>
+        </form>
+      <% } else { %>
+        <!-- New Post Form -->
+        <form id="newPostForm" method="post" action="/api/posts">
+          <div class="form-group">
+            <label for="title" class="form-label">📝 Título del Post</label>
+            <input type="text" id="title" name="title" placeholder="Escribe un título atractivo..." required>
+          </div>
+
+          <div class="form-group">
+            <label for="content" class="form-label">📄 Contenido</label>
+            <textarea id="content" name="content" placeholder="Escribe el contenido de tu artículo aquí..." required rows="12"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="author" class="form-label">👤 Autor</label>
+            <input type="text" id="author" name="author" placeholder="Tu nombre..." required>
+          </div>
+
+          <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+            <button type="submit" class="btn btn-success btn-full">
+              ✨ <%= submit %>
+            </button>
+          </div>
+        </form>
+      <% } %>
+
+      <!-- Navigation -->
+      <div style="margin-top: 2rem; text-align: center;">
+        <a href="/" class="btn btn-primary">
+          🏠 Volver al Dashboard
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Auto-resize textarea
+    document.addEventListener('DOMContentLoaded', function() {
+      const textarea = document.querySelector('textarea');
+      if (textarea) {
+        textarea.addEventListener('input', function() {
+          this.style.height = 'auto';
+          this.style.height = this.scrollHeight + 'px';
+        });
+      }
+    });
+  </script>
+</body>
+
+</html>
